@@ -1,0 +1,371 @@
+{
+  "version": "1.0.0",
+  "flows": [
+    {
+      "id": "customer_service_flow",
+      "name": "Atención al Cliente WhatsApp",
+      "description": "Flujo completo de atención al cliente con menús interactivos y botones",
+      "startNode": "welcome",
+      "nodes": [
+        {
+          "id": "welcome",
+          "type": "message",
+          "title": "Mensaje de Bienvenida",
+          "content": "¡Hola! 👋 Bienvenido a *Empresa XYZ*\n\nSoy tu asistente virtual y estoy aquí para ayudarte. ¿En qué puedo asistirte hoy?",
+          "nextNode": "main_menu",
+          "position": { "x": 100, "y": 100 }
+        },
+        {
+          "id": "main_menu",
+          "type": "question",
+          "title": "Menú Principal",
+          "content": "Por favor, selecciona una de las siguientes opciones:",
+          "buttons": [
+            {
+              "id": "btn_products",
+              "text": "🛍️ Productos y Servicios",
+              "value": "productos",
+              "nextNode": "products_menu",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_support",
+              "text": "🛠️ Soporte Técnico",
+              "value": "soporte",
+              "nextNode": "support_menu",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_orders",
+              "text": "📦 Estado de Pedidos",
+              "value": "pedidos",
+              "nextNode": "order_status",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 100, "y": 250 }
+        },
+        {
+          "id": "products_menu",
+          "type": "question",
+          "title": "Menú de Productos",
+          "content": "🛍️ *Productos y Servicios*\n\n¿Qué información necesitas?",
+          "buttons": [
+            {
+              "id": "btn_catalog",
+              "text": "📋 Ver Catálogo",
+              "value": "catalogo",
+              "nextNode": "show_catalog",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_prices",
+              "text": "💰 Consultar Precios",
+              "value": "precios",
+              "nextNode": "price_inquiry",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_availability",
+              "text": "📦 Disponibilidad",
+              "value": "disponibilidad",
+              "nextNode": "check_availability",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_back_main",
+              "text": "🔙 Menú Principal",
+              "value": "menu_principal",
+              "nextNode": "main_menu",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 350, "y": 150 }
+        },
+        {
+          "id": "show_catalog",
+          "type": "message",
+          "title": "Mostrar Catálogo",
+          "content": "📋 *Nuestro Catálogo de Productos*\n\n🔹 *Categoría A*: Productos premium\n🔹 *Categoría B*: Productos estándar\n🔹 *Categoría C*: Productos económicos\n\nPara más detalles, visita nuestro sitio web: www.empresa-xyz.com/catalogo\n\n¿Te gustaría información específica sobre alguna categoría?",
+          "nextNode": "products_menu",
+          "position": { "x": 600, "y": 100 }
+        },
+        {
+          "id": "price_inquiry",
+          "type": "message",
+          "title": "Consulta de Precios",
+          "content": "💰 *Consulta de Precios*\n\nPara obtener una cotización personalizada, por favor compárteme:\n\n1️⃣ Producto de interés\n2️⃣ Cantidad requerida\n3️⃣ Tu ubicación\n\nUn asesor comercial te contactará en las próximas 2 horas con la información detallada.",
+          "nextNode": "transfer_to_sales",
+          "position": { "x": 600, "y": 200 }
+        },
+        {
+          "id": "support_menu",
+          "type": "question",
+          "title": "Menú de Soporte",
+          "content": "🛠️ *Soporte Técnico*\n\n¿Con qué necesitas ayuda?",
+          "buttons": [
+            {
+              "id": "btn_installation",
+              "text": "⚙️ Instalación",
+              "value": "instalacion",
+              "nextNode": "installation_help",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_troubleshooting",
+              "text": "🔧 Solución de Problemas",
+              "value": "problemas",
+              "nextNode": "troubleshooting",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_warranty",
+              "text": "🛡️ Garantía",
+              "value": "garantia",
+              "nextNode": "warranty_info",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_back_main2",
+              "text": "🔙 Menú Principal",
+              "value": "menu_principal",
+              "nextNode": "main_menu",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 350, "y": 350 }
+        },
+        {
+          "id": "installation_help",
+          "type": "message",
+          "title": "Ayuda de Instalación",
+          "content": "⚙️ *Guía de Instalación*\n\n📖 Puedes encontrar nuestras guías paso a paso en:\n\n🔗 Manual PDF: www.empresa-xyz.com/manual\n🎥 Videos tutoriales: www.empresa-xyz.com/videos\n\n¿Necesitas asistencia personalizada? Un técnico puede contactarte.",
+          "nextNode": "offer_technical_support",
+          "position": { "x": 600, "y": 300 }
+        },
+        {
+          "id": "offer_technical_support",
+          "type": "question",
+          "title": "Ofrecer Soporte Técnico",
+          "content": "¿Te gustaría que un técnico especializado te contacte?",
+          "buttons": [
+            {
+              "id": "btn_yes_tech",
+              "text": "✅ Sí, por favor",
+              "value": "si_tecnico",
+              "nextNode": "schedule_technical_call",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_no_tech",
+              "text": "❌ No, gracias",
+              "value": "no_tecnico",
+              "nextNode": "main_menu",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 850, "y": 300 }
+        },
+        {
+          "id": "order_status",
+          "type": "message",
+          "title": "Estado de Pedidos",
+          "content": "📦 *Consulta de Pedidos*\n\nPara consultar el estado de tu pedido, necesito tu número de orden.\n\nPor favor, compárteme:\n🔢 Número de pedido\n📧 Email de la compra\n\nTambién puedes consultar en línea: www.empresa-xyz.com/pedidos",
+          "nextNode": "webhook_order_check",
+          "position": { "x": 350, "y": 500 }
+        },
+        {
+          "id": "webhook_order_check",
+          "type": "webhook",
+          "title": "Verificar Pedido",
+          "webhookUrl": "https://api.empresa-xyz.com/orders/check",
+          "nextNode": "main_menu",
+          "position": { "x": 600, "y": 500 }
+        },
+        {
+          "id": "transfer_to_sales",
+          "type": "action",
+          "title": "Transferir a Ventas",
+          "content": "👤 Te estoy conectando con nuestro equipo de ventas...\n\nUn asesor comercial te contactará en breve para brindarte toda la información que necesitas.",
+          "position": { "x": 850, "y": 200 }
+        },
+        {
+          "id": "schedule_technical_call",
+          "type": "action",
+          "title": "Programar Llamada Técnica",
+          "content": "📞 Perfecto, he programado una llamada técnica para ti.\n\nUn especialista te contactará en las próximas 4 horas hábiles.\n\n¡Gracias por contactarnos!",
+          "position": { "x": 1100, "y": 300 }
+        }
+      ],
+      "variables": [
+        {
+          "name": "customer_name",
+          "type": "string",
+          "description": "Nombre del cliente"
+        },
+        {
+          "name": "customer_phone",
+          "type": "string",
+          "description": "Teléfono del cliente"
+        },
+        {
+          "name": "selected_category",
+          "type": "string",
+          "description": "Categoría de producto seleccionada"
+        },
+        {
+          "name": "order_number",
+          "type": "string",
+          "description": "Número de pedido a consultar"
+        }
+      ],
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-20T15:45:00Z"
+    },
+    {
+      "id": "restaurant_order_flow",
+      "name": "Pedidos de Restaurante",
+      "description": "Flujo para tomar pedidos de comida con menú interactivo",
+      "startNode": "restaurant_welcome",
+      "nodes": [
+        {
+          "id": "restaurant_welcome",
+          "type": "message",
+          "title": "Bienvenida Restaurante",
+          "content": "🍕 ¡Bienvenido a *Restaurante Delicioso*!\n\n¿Listo para hacer tu pedido? Te ayudo a elegir de nuestro delicioso menú.",
+          "nextNode": "menu_categories",
+          "position": { "x": 100, "y": 100 }
+        },
+        {
+          "id": "menu_categories",
+          "type": "question",
+          "title": "Categorías del Menú",
+          "content": "🍽️ *Nuestro Menú*\n\nSelecciona una categoría:",
+          "buttons": [
+            {
+              "id": "btn_pizza",
+              "text": "🍕 Pizzas",
+              "value": "pizzas",
+              "nextNode": "pizza_menu",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_burgers",
+              "text": "🍔 Hamburguesas",
+              "value": "hamburguesas",
+              "nextNode": "burger_menu",
+              "type": "quick_reply"
+            },
+            {
+              "id": "btn_drinks",
+              "text": "🥤 Bebidas",
+              "value": "bebidas",
+              "nextNode": "drinks_menu",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 100, "y": 250 }
+        },
+        {
+          "id": "pizza_menu",
+          "type": "question",
+          "title": "Menú de Pizzas",
+          "content": "🍕 *Nuestras Pizzas Especiales*\n\nTodas incluyen masa artesanal y ingredientes frescos:",
+          "buttons": [
+            {
+              "id": "pizza_margherita",
+              "text": "🍅 Margherita - $15",
+              "value": "margherita_15",
+              "nextNode": "add_to_order",
+              "type": "quick_reply"
+            },
+            {
+              "id": "pizza_pepperoni",
+              "text": "🍖 Pepperoni - $18",
+              "value": "pepperoni_18",
+              "nextNode": "add_to_order",
+              "type": "quick_reply"
+            },
+            {
+              "id": "pizza_hawaiana",
+              "text": "🍍 Hawaiana - $20",
+              "value": "hawaiana_20",
+              "nextNode": "add_to_order",
+              "type": "quick_reply"
+            },
+            {
+              "id": "back_menu",
+              "text": "🔙 Volver al Menú",
+              "value": "volver_menu",
+              "nextNode": "menu_categories",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 350, "y": 150 }
+        },
+        {
+          "id": "add_to_order",
+          "type": "question",
+          "title": "Agregar al Pedido",
+          "content": "✅ ¡Excelente elección!\n\n¿Qué te gustaría hacer ahora?",
+          "buttons": [
+            {
+              "id": "continue_ordering",
+              "text": "➕ Seguir Pidiendo",
+              "value": "continuar",
+              "nextNode": "menu_categories",
+              "type": "quick_reply"
+            },
+            {
+              "id": "finish_order",
+              "text": "🛒 Finalizar Pedido",
+              "value": "finalizar",
+              "nextNode": "order_summary",
+              "type": "quick_reply"
+            }
+          ],
+          "position": { "x": 600, "y": 200 }
+        },
+        {
+          "id": "order_summary",
+          "type": "message",
+          "title": "Resumen del Pedido",
+          "content": "📋 *Resumen de tu Pedido*\n\nPara completar tu pedido, necesito algunos datos:\n\n📍 Dirección de entrega\n📞 Teléfono de contacto\n💳 Método de pago\n\nTiempo estimado de entrega: 30-45 minutos",
+          "nextNode": "collect_delivery_info",
+          "position": { "x": 850, "y": 200 }
+        },
+        {
+          "id": "collect_delivery_info",
+          "type": "action",
+          "title": "Recopilar Info de Entrega",
+          "content": "📝 Perfecto, he registrado tu pedido.\n\nUn miembro de nuestro equipo te contactará en 5 minutos para confirmar los detalles de entrega.\n\n¡Gracias por elegir Restaurante Delicioso! 🍕",
+          "position": { "x": 1100, "y": 200 }
+        }
+      ],
+      "variables": [
+        {
+          "name": "order_items",
+          "type": "string",
+          "description": "Items del pedido"
+        },
+        {
+          "name": "total_amount",
+          "type": "number",
+          "description": "Total del pedido"
+        },
+        {
+          "name": "delivery_address",
+          "type": "string",
+          "description": "Dirección de entrega"
+        }
+      ],
+      "createdAt": "2024-01-15T11:00:00Z",
+      "updatedAt": "2024-01-20T16:00:00Z"
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2024-01-20T16:30:00Z",
+    "exportedBy": "LucidBot Exporter",
+    "platform": "whatsapp"
+  }
+}
